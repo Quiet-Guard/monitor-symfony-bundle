@@ -82,7 +82,9 @@ one turns it off. A field the engine could not read is withheld as
   are reported.
 - `monitor.log_handler`: a Monolog handler that buffers records and ships them
   in batches, on `max_batch` or when the handler closes. Records carrying an
-  exception are skipped: those flow through the exception pipeline instead.
+  exception are skipped: during an HTTP request the exception subscriber
+  reports them; in a console command or a Messenger worker nothing does, so
+  report those yourself.
   The service is always registered, whatever `enabled` and `logs.enabled` say,
   so a `monolog.yaml` pointing at it keeps compiling in every environment; the
   handler simply drops records when logging is off. The `environments` allowlist
